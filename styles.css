@@ -1,0 +1,425 @@
+/* ========================================
+   VARIABLES CSS
+   ======================================== */
+:root {
+    --color-paper: #f5f1e8;
+    --color-ink: #2d2a23;
+    --color-accent: #53479b;
+    --color-success: #4ecdc4;
+    --color-error: #ff4757;
+    --color-border: #d4c5a9;
+    --color-shadow: rgba(45, 42, 35, 0.1);
+}
+
+/* ========================================
+   RESET Y CONFIGURACIÓN BASE
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Mono', monospace;
+    background: linear-gradient(135deg, #c3d369 0%, #35085f 100%);
+    min-height: 100vh;
+    padding: 2rem;
+    color: var(--color-ink);
+}
+
+/* ========================================
+   LAYOUT PRINCIPAL
+   ======================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* ========================================
+   TARJETAS (CARDS)
+   ======================================== */
+.card {
+    background: var(--color-paper);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-success));
+}
+
+/* ========================================
+   TIPOGRAFÍA
+   ======================================== */
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    text-align: center;
+    grid-column: 1 / -1;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-accent);
+    border-bottom: 2px dashed var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+/* ========================================
+   SECCIÓN DE BÚSQUEDA
+   ======================================== */
+.search-section {
+    margin-bottom: 2rem;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    border: 3px solid var(--color-border);
+    border-radius: 8px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+.btn {
+    padding: 1rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: white;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.btn-primary:hover {
+    background: #43bd4d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(57, 133, 67, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: white;
+    width: 100%;
+}
+
+.btn-success:hover {
+    background: #45b8b0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.3);
+}
+
+.clear-btn {
+    background: #666;
+    color: white;
+    width: 100%;
+    margin-top: 1rem;
+    opacity: 0.8;
+}
+
+.clear-btn:hover {
+    opacity: 1;
+    background: #555;
+}
+
+/* ========================================
+   MENSAJES
+   ======================================== */
+.message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.message-error {
+    background: #ffe0e0;
+    color: var(--color-error);
+    border: 2px solid var(--color-error);
+}
+
+.message-success {
+    background: #e0fff9;
+    color: #2d9c93;
+    border: 2px solid var(--color-success);
+}
+
+/* ========================================
+   CATÁLOGO DE PRODUCTOS
+   ======================================== */
+.products-catalog {
+    margin-top: 2rem;
+}
+
+.product-item {
+    background: white;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    border: 2px solid var(--color-border);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.product-item:hover {
+    border-color: var(--color-accent);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.product-name {
+    font-weight: 700;
+    color: var(--color-ink);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-price {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.product-discount {
+    display: inline-block;
+    background: var(--color-success);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+}
+
+/* ========================================
+   TICKET DE COMPRA
+   ======================================== */
+.ticket {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    border: 3px dashed var(--color-border);
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+    min-height: 400px;
+}
+
+.ticket::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 20px;
+    background: var(--color-paper);
+    border-radius: 0 0 10px 10px;
+}
+
+.ticket-header {
+    text-align: center;
+    border-bottom: 2px dashed var(--color-border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.store-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.ticket-date {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   ITEMS DEL TICKET
+   ======================================== */
+.ticket-items {
+    margin-bottom: 1.5rem;
+}
+
+.ticket-item {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    animation: printLine 0.3s ease;
+}
+
+@keyframes printLine {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item-name {
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 0.25rem;
+}
+
+.item-details {
+    font-size: 0.9rem;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-discount-badge {
+    background: var(--color-success);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   TOTALES DEL TICKET
+   ======================================== */
+.ticket-total {
+    border-top: 3px double var(--color-ink);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.total-row.final {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--color-border);
+}
+
+/* ========================================
+   ESTADOS ESPECIALES
+   ======================================== */
+.empty-ticket {
+    text-align: center;
+    color: #999;
+    padding: 3rem 1rem;
+    font-style: italic;
+}
+
+.celebration {
+    animation: celebrate 0.6s ease;
+}
+
+@keyframes celebrate {
+    0%, 100% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.05); 
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 968px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.2rem;
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    .ticket {
+        padding: 1rem;
+    }
+}

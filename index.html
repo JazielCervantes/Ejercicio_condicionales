@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ticket de Compra</title>
+    
+    <!-- Fuentes de Google Fonts -->
+    
+    
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Título Principal -->
+    <h1>🛒 Sistema de Ticket de Compra</h1>
+    
+    <div class="container">
+        <!-- ================================ -->
+        <!-- Panel de Búsqueda y Productos -->
+        <!-- ================================ -->
+        <div class="card">
+            <h2>🔍 Buscar Producto</h2>
+            
+            <div class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Escribe el nombre del producto..."
+                        autocomplete="off"
+                    >
+                </div>
+                <button class="btn btn-primary" id="searchBtn">Agregar al Carrito</button>
+                <div id="message"></div>
+            </div>
+
+            <div class="products-catalog">
+                <h2>📦 Catálogo de Productos</h2>
+                <div id="catalogList"></div>
+            </div>
+        </div>
+
+        <!-- ================================ -->
+        <!-- Panel de Ticket -->
+        <!-- ================================ -->
+        <div class="card">
+            <h2>🧾 Ticket de Compra</h2>
+            <div class="ticket" id="ticket">
+                <div class="ticket-header">
+                    <div class="store-name">TIENDA LA ESQUINA</div>
+                    <div class="ticket-date" id="ticketDate"></div>
+                </div>
+                <div class="ticket-items" id="ticketItems">
+                    <div class="empty-ticket">
+                        El carrito está vacío.<br>
+                        Agrega productos para comenzar.
+                    </div>
+                </div>
+                <div class="ticket-total" id="ticketTotal" style="display: none;"></div>
+            </div>
+            <button class="btn btn-success" id="finishBtn">Finalizar Compra</button>
+            <button class="btn clear-btn" id="clearBtn">Vaciar Carrito</button>
+        </div>
+    </div>
+
+    <!-- Enlace a archivos JavaScript como módulos -->
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
